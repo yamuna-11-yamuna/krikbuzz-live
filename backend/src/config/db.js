@@ -50,11 +50,12 @@ export async function connectDB({ uri, forceInMemory = false } = {}) {
 
   if (targetUri && !useMemory) {
     await mongoose.connect(targetUri, {
+      dbName: env.mongodbDbName,
       serverSelectionTimeoutMS: 10000,
     });
     connectedMode = 'mongodb-atlas';
-    console.log(`[DB] Connected to MongoDB (${mongoose.connection.host})`);
-    return { mode: connectedMode, host: mongoose.connection.host };
+    console.log(`[DB] Connected to MongoDB (${mongoose.connection.host}, db: ${mongoose.connection.name})`);
+    return { mode: connectedMode, host: mongoose.connection.host, name: mongoose.connection.name };
   }
 
   if (useMemory) {

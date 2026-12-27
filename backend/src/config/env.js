@@ -14,6 +14,7 @@ export const env = {
   nodeEnv: process.env.NODE_ENV || 'development',
   isProd: process.env.NODE_ENV === 'production',
   mongodbUri: process.env.MONGODB_URI || '',
+  mongodbDbName: process.env.MONGODB_DB_NAME || 'krikbuzz-live',
   useInMemoryDb: String(process.env.USE_IN_MEMORY_DB || '').toLowerCase() === 'true',
   jwtSecret: process.env.JWT_SECRET || 'dev-krikbuzz-secret-change-in-production',
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
