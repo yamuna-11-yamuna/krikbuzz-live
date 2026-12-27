@@ -7,7 +7,7 @@ import AdminPage from './pages/AdminPage';
 export default function App() {
   return (
     <AuthProvider>
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <Routes>
           <Route path="/" element={<LiveMatchPage />} />
           <Route path="/auth" element={<AuthPage />} />
